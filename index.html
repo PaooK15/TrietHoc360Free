@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triết học 360 – Ôn tập Triết học Mác - Lênin miễn phí</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data/questions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="sitebar">
+    <div class="wrap sitebar-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="Về trang chủ Triết học 360">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <rect width="64" height="64" rx="14" fill="#0d5094" />
+            <path d="M14 20l18-7 18 7-18 7-18-7z" fill="#f3bc39" />
+            <path d="M46 22v9" stroke="#f3bc39" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="32" cy="39" r="15" fill="#1d6cb5" />
+            <circle cx="26" cy="37" r="5" fill="#fff" />
+            <circle cx="38" cy="37" r="5" fill="#fff" />
+            <circle cx="26" cy="37" r="2.2" fill="#142e47" />
+            <circle cx="38" cy="37" r="2.2" fill="#142e47" />
+            <path d="M29.5 41.5L32 45l2.5-3.5h-5z" fill="#f3bc39" />
+            <path d="M20 51c4-2.5 8-2.5 12 0 4-2.5 8-2.5 12 0v5c-4-2-8-2-12 0-4-2-8-2-12 0v-5z" fill="#fff" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">Triết học <span>360</span></span>
+          <span class="brand-sub">MIỄN PHÍ · GIÁO TRÌNH CHUẨN</span>
+        </span>
+      </button>
+
+      <nav class="topnav" aria-label="Điều hướng chính">
+        <button type="button" class="navbutton active" data-nav="home">Trang chủ</button>
+        <button type="button" class="navbutton" data-nav="setup">Ôn tập</button>
+        <button type="button" class="navbutton" data-nav="exam">Thi thử</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TRANG CHỦ -->
+    <section id="v-home">
+      <div class="update-banner">
+        <div class="update-banner-left">
+          <span class="update-badge">MIỄN PHÍ 100%</span>
+          <p class="update-text">
+            <strong>Trọn bộ <span data-total-q>60</span> câu hỏi bám sát giáo trình</strong> &amp; Ma trận đề thi thử chuẩn 50 câu / 60 phút — Mở hoàn toàn miễn phí cho tất cả mọi người học!
+          </p>
+        </div>
+        <button type="button" class="update-cta" data-nav="exam">Xem ma trận thi thử →</button>
+      </div>
+
+      <div class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow">TRIẾT HỌC MÁC – LÊNIN</p>
+          <h1>Tự tin ôn tập theo cách của bạn.</h1>
+          <p class="hero-slogan">Hiểu từng câu, vững kiến thức.</p>
+          <p class="hero-meta"><span data-total-q>60</span> câu hỏi · 2 chương · Phân loại theo chủ đề và mức độ.</p>
+          <p class="hero-note">Truy cập toàn bộ ngân hàng câu hỏi và chế độ thi thử hoàn toàn miễn phí, không giới hạn lượt làm.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-nav="setup">Bắt đầu ôn tập</button>
+            <button type="button" class="btn btn-alt" data-nav="exam">Thi thử tổng hợp</button>
+          </div>
+        </div>
+        <div class="hero-badge-wrap" aria-hidden="true">
+          <div class="hero-badge">
+            <svg width="94" height="94" viewBox="0 0 96 96" fill="none">
+              <circle cx="48" cy="48" r="46" fill="#0d5094" stroke="#f3bc39" stroke-width="2.5" />
+              <path d="M25 31l23-9 23 9-23 9-23-9z" fill="#f3bc39" />
+              <circle cx="48" cy="52" r="19" fill="#1d6cb5" />
+              <circle cx="40" cy="49" r="6" fill="#fff" />
+              <circle cx="56" cy="49" r="6" fill="#fff" />
+              <circle cx="40" cy="49" r="2.6" fill="#142e47" />
+              <circle cx="56" cy="49" r="2.6" fill="#142e47" />
+              <path d="M44.5 55L48 60l3.5-5h-7z" fill="#f3bc39" />
+              <rect x="24" y="69" width="48" height="14" rx="7" fill="#fff" />
+              <text x="48" y="79" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="800" fill="#142e47">FREE 360</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title">Bạn muốn học như thế nào?</h2>
+        <div class="two">
+          <article class="card mode-card">
+            <div>
+              <h3>Ôn tập kiến thức</h3>
+              <p>Tự chọn chương, nhóm kiến thức, mức độ (Nhận biết, Thông hiểu, Vận dụng), số lượng câu và kiểm tra đáp án kèm giải thích chi tiết ngay sau từng câu.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-primary" data-nav="setup">Bắt đầu ôn tập</button>
+            </div>
+          </article>
+          <article class="card mode-card">
+            <div>
+              <h3>Thi thử tổng hợp</h3>
+              <p>Đề thi 50 câu trong 60 phút sinh ngẫu nhiên theo đúng tỷ lệ 40% Nhận biết · 40% Thông hiểu · 20% Vận dụng, có đồng hồ đếm ngược và chấm điểm sau khi nộp bài.</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-alt" data-nav="exam">Xem chức năng thi thử</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-title">Điểm nổi bật</h2>
+        <div class="feature-grid">
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </div>
+            <h3>Câu hỏi bám sát giáo trình</h3>
+            <p>Nội dung biên soạn chuẩn theo Giáo trình Triết học Mác - Lênin (NXB Chính trị quốc gia Sự thật, 2021).</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Biết đúng sai ngay, hiểu từng câu</h3>
+            <p>Hiển thị trực quan phương án đúng, chỉ rõ lỗi sai và giải thích lý do chi tiết giúp nhớ sâu bản chất.</p>
+          </article>
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="2" y1="14" x2="6" y2="14" />
+                <line x1="10" y1="8" x2="14" y2="8" />
+                <line x1="18" y1="16" x2="22" y2="16" />
+              </svg>
+            </div>
+            <h3>Chủ động chọn cách ôn tập</h3>
+            <p>Lọc linh hoạt theo chương, chủ đề, mức độ hoặc ôn lại nhanh các câu sai và câu đã đánh dấu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CẤU HÌNH ÔN TẬP -->
+    <section id="v-setup" hidden>
+      <div class="crumb">
+        <button type="button" data-nav="home">Trang chủ</button>
+        <span>/</span>
+        <span>Ôn tập kiến thức</span>
+      </div>
+      <div class="page-head">
+        <h1>Chọn nội dung ôn tập</h1>
+        <p>Bộ lọc sẽ tự động thu gọn khi bạn bắt đầu làm câu hỏi.</p>
+      </div>
+
+      <div class="card po-card">
+        <div class="po-head">
+          <div class="po-title-wrap">
+            <h2>Tiến độ ôn tập (<span data-total-q>60</span> câu)</h2>
+            <span class="po-pct" id="po-pct">0%</span>
+          </div>
+          <button type="button" class="btn btn-alt btn-sm" id="btn-reset-progress">Đặt lại tiến độ</button>
+        </div>
+        <div class="po-bar">
+          <div class="po-fill" id="po-fill"></div>
+        </div>
+        <div class="po-stats">
+          <div class="po-stat">
+            <span class="po-stat-label">Đã ôn tập</span>
+            <span class="po-stat-val" id="po-done">0 / 60 câu</span>
+          </div>
+          <div class="po-stat">
+            <span class="po-stat-label">Chưa ôn tập</span>
+            <span class="po-stat-val" id="po-unseen">60 câu</span>
+          </div>
+          <div class="po-stat">
+            <span class="po-stat-label">Đã nắm vững</span>
+            <span class="po-stat-val green" id="po-mastered">0 câu</span>
+          </div>
+          <div class="po-stat">
+            <span class="po-stat-label">Câu cần ôn lại</span>
+            <span class="po-stat-val red" id="po-wrong">0 câu</span>
+          </div>
+        </div>
+        <div class="po-chapters" id="po-chapters"></div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="card config">
+          <div class="cfg-group">
+            <span class="cfg-label">1. Chương kiến thức</span>
+            <div class="chips" id="cfg-chapters"></div>
+          </div>
+
+          <div class="cfg-group">
+            <label class="cfg-label" for="cfg-topic">2. Nhóm kiến thức</label>
+            <select class="select" id="cfg-topic"></select>
+          </div>
+
+          <div class="cfg-group">
+            <span class="cfg-label">3. Mức độ câu hỏi</span>
+            <div class="chips" id="cfg-levels"></div>
+          </div>
+
+          <div class="cfg-group">
+            <span class="cfg-label">4. Số câu muốn ôn</span>
+            <div class="chips" id="cfg-counts"></div>
+          </div>
+
+          <div class="cfg-group">
+            <span class="cfg-label">5. Thứ tự câu hỏi</span>
+            <div class="chips" id="cfg-order"></div>
+          </div>
+
+          <div class="checkbox-stack">
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-shuffle-opt" checked>
+              <span>Trộn thứ tự các phương án trả lời</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="chk-only-unseen">
+              <span id="lbl-only-unseen">Chỉ ôn các câu chưa làm (còn 60/60 câu phù hợp)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="side-column">
+          <aside class="card side">
+            <h3>Lựa chọn của bạn</h3>
+            <div class="summary-rows">
+              <div class="summary-row"><span>Chương</span><strong id="sum-ch">Tất cả (2 chương)</strong></div>
+              <div class="summary-row"><span>Nhóm</span><strong id="sum-topic">Tất cả nhóm</strong></div>
+              <div class="summary-row"><span>Mức độ</span><strong id="sum-level">Tất cả mức độ</strong></div>
+              <div class="summary-row"><span>Số câu</span><strong id="sum-count">10 / 60 câu</strong></div>
+              <div class="summary-row"><span>Thứ tự</span><strong id="sum-order">Ngẫu nhiên</strong></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" id="btn-start-practice">Bắt đầu ôn tập</button>
+            <p class="side-note-text">Tiến độ và câu cần ôn lại được lưu trên thiết bị này.</p>
+          </aside>
+
+          <aside class="card sidebar-note">
+            <h3>Ôn lại câu cần luyện thêm</h3>
+            <p>Luyện nhanh các câu bạn từng làm sai hoặc đã đánh dấu sao.</p>
+            <div class="quick-review-actions">
+              <button type="button" class="btn btn-alt btn-sm" id="btn-review-wrong">Câu sai (<span id="cnt-wrong">0</span>)</button>
+              <button type="button" class="btn btn-alt btn-sm" id="btn-review-flagged">Đã đánh dấu (<span id="cnt-flagged">0</span>)</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- THI THỬ -->
+    <section id="v-exam" hidden>
+      <div class="crumb">
+        <button type="button" data-nav="home">Trang chủ</button>
+        <span>/</span>
+        <span>Thi thử tổng hợp</span>
+      </div>
+
+      <div class="card exam-intro">
+        <p class="eyebrow">THI THỬ TỔNG HỢP</p>
+        <h1>50 câu / 60 phút</h1>
+        <p class="exam-intro-sub">Mô phỏng cấu trúc đề thi kết thúc học phần hoàn toàn miễn phí. Đáp án và giải thích chi tiết được mở sau khi bạn nộp bài.</p>
+
+        <div class="exam-matrix-box">
+          <div class="exam-matrix-head">
+            <strong>Ma trận phân bổ đề thi chuẩn</strong>
+            <span>40% NB · 40% TH · 20% VD</span>
+          </div>
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Chương kiến thức</th>
+                <th>Nhận biết</th>
+                <th>Thông hiểu</th>
+                <th>Vận dụng</th>
+                <th>Tổng</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+            <tfoot id="matrix-foot"></tfoot>
+          </table>
+        </div>
+
+        <ul class="exam-rules">
+          <li>Hệ thống rút ngẫu nhiên không trùng lặp từ các nhóm chương – mức độ trong ngân hàng câu hỏi và xáo trộn thứ tự câu hỏi cũng như 4 phương án A–D.</li>
+          <li>Trong lúc thi, bạn có thể chuyển câu tự do, đánh dấu câu nghi ngờ để xem lại và nộp bài bất cứ lúc nào.</li>
+          <li>Hết 60 phút hệ thống tự động thu bài và chấm điểm theo thang 10.</li>
+        </ul>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-start-exam">Tạo đề ngẫu nhiên và bắt đầu</button>
+          <button type="button" class="btn btn-alt" data-nav="home">Trang chủ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LÀM CÂU HỎI / ĐANG THI -->
+    <section id="v-quiz" hidden>
+      <div class="crumb" id="quiz-crumb">
+        <button type="button" data-nav="home">Trang chủ</button>
+        <span>/</span>
+        <button type="button" id="quiz-crumb-parent">Ôn tập</button>
+        <span>/</span>
+        <span id="quiz-crumb-leaf">Làm câu hỏi</span>
+      </div>
+
+      <div class="quiz-layout">
+        <article class="card quiz">
+          <div class="quiz-top">
+            <span class="flag-pill" id="q-pill">Câu 1 / 10 · TH1-001</span>
+            <button type="button" class="flag-btn" id="btn-flag">☆ Đánh dấu</button>
+          </div>
+          <div class="progress">
+            <div class="progress-fill" id="q-progress"></div>
+          </div>
+          <div class="q-meta" id="q-meta"></div>
+          <h2 class="question" id="q-stem"></h2>
+
+          <div class="answers" id="q-answers"></div>
+
+          <div class="quiz-action-bar" id="practice-action-bar">
+            <button type="button" class="sound-toggle" id="btn-sound">🔊 Âm thanh: Bật</button>
+            <button type="button" class="btn btn-primary" id="btn-check" disabled>Kiểm tra đáp án</button>
+          </div>
+
+          <div class="feedback-stack" id="feedback-stack" hidden>
+            <div class="feedback-status" id="feedback-status"></div>
+            <div class="explanation-card" id="explanation-card"></div>
+          </div>
+
+          <div class="quiz-controls">
+            <button type="button" class="btn btn-alt" id="btn-prev">Câu trước</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Câu tiếp theo</button>
+          </div>
+        </article>
+
+        <aside class="card quiz-stat">
+          <h3 id="sidebar-title">Lượt ôn hiện tại</h3>
+          <div class="timer-box" id="exam-timer-box" hidden>
+            <span>Thời gian còn lại</span>
+            <span id="exam-timer">60:00</span>
+          </div>
+          <div class="stat-lines">
+            <div class="stat-line"><span>Đã trả lời</span><strong id="stat-answered">0 / 10</strong></div>
+            <div class="stat-line" id="stat-correct-row"><span>Đúng</span><strong id="stat-correct">0</strong></div>
+            <div class="stat-line"><span>Đánh dấu</span><strong id="stat-flagged">0</strong></div>
+          </div>
+          <div class="quiz-numbers" id="quiz-numbers"></div>
+          <button type="button" class="btn btn-pale btn-full" id="btn-finish-session">Kết thúc lượt ôn</button>
+          <p class="sidebar-foot-note">Tiến độ được lưu trên trình duyệt của bạn.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- KẾT QUẢ -->
+    <section id="v-result" hidden>
+      <div class="card end">
+        <div class="end-header">
+          <p class="eyebrow" id="res-eyebrow">KẾT QUẢ LƯỢT ÔN</p>
+          <h1>Hoàn thành!</h1>
+          <div class="big-score" id="res-score">0 / 10</div>
+          <p class="score-breakdown" id="res-breakdown"></p>
+        </div>
+
+        <div class="review-toolbar">
+          <h2>Xem lại chi tiết toàn bộ bài làm</h2>
+          <div class="chips" id="res-filters">
+            <button type="button" class="chip selected" data-rfilter="all">Tất cả</button>
+            <button type="button" class="chip" data-rfilter="wrong">Câu sai</button>
+            <button type="button" class="chip" data-rfilter="skip">Chưa làm</button>
+            <button type="button" class="chip" data-rfilter="correct">Đúng</button>
+          </div>
+        </div>
+
+        <div class="review-list" id="review-list"></div>
+
+        <div class="end-actions">
+          <button type="button" class="btn btn-primary" id="btn-retry-mode">Luyện tiếp</button>
+          <button type="button" class="btn btn-alt" id="btn-retry-wrong">Ôn lại câu sai</button>
+          <button type="button" class="btn btn-alt" data-nav="home">Trang chủ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Triết học 360 (Bản miễn phí) · Nội dung biên soạn từ Giáo trình Triết học Mác - Lênin (NXB Chính trị quốc gia Sự thật, 2021)
+  </footer>
+
+  <nav class="bottomnav" aria-label="Điều hướng nhanh">
+    <button type="button" class="active" data-nav="home">Trang chủ</button>
+    <button type="button" data-nav="setup">Ôn tập</button>
+    <button type="button" data-nav="exam">Thi thử</button>
+  </nav>
+
+  <div class="status" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
