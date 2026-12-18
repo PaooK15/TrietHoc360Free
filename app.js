@@ -7,9 +7,9 @@
   const QUESTIONS = DATA.QUESTIONS;
   const EXAM_MATRIX = DATA.EXAM_MATRIX;
   const LEVELS = CLOS.map((c) => c.id);
-  const COUNTS = ["5", "10", "15", "20", "30", "50", "all"];
+  const COUNTS = ["5", "10", "15", "20", "30", "50", "100", "all"];
   const LETTERS = ["A", "B", "C", "D"];
-  const STORAGE_KEY = "triet_free_progress_v2";
+  const STORAGE_KEY = "triet_free_progress_v3";
 
   const qById = new Map(QUESTIONS.map((q) => [q.id, q]));
   const chById = new Map(CHAPTERS.map((c) => [c.id, c]));
