@@ -2,16 +2,18 @@
   "use strict";
 
   const DATA = window.TRIET_DATA;
+  const CLOS = DATA.CLOS;
   const CHAPTERS = DATA.CHAPTERS;
   const QUESTIONS = DATA.QUESTIONS;
   const EXAM_MATRIX = DATA.EXAM_MATRIX;
-  const LEVELS = ["Nhận biết", "Thông hiểu", "Vận dụng"];
-  const COUNTS = ["5", "10", "15", "20", "50", "all"];
+  const LEVELS = CLOS.map((c) => c.id);
+  const COUNTS = ["5", "10", "15", "20", "30", "50", "all"];
   const LETTERS = ["A", "B", "C", "D"];
-  const STORAGE_KEY = "triet_free_progress_v1";
+  const STORAGE_KEY = "triet_free_progress_v2";
 
   const qById = new Map(QUESTIONS.map((q) => [q.id, q]));
   const chById = new Map(CHAPTERS.map((c) => [c.id, c]));
+  const cloById = new Map(CLOS.map((c) => [c.id, c]));
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -39,8 +41,15 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return fallback;
       const parsed = JSON.parse(raw);
+      const rawResults = parsed && typeof parsed.results === "object" && parsed.results ? parsed.results : {};
+      const validResults = {};
+      Object.keys(rawResults).forEach((id) => {
+        if (qById.has(id) && (rawResults[id] === "correct" || rawResults[id] === "wrong")) {
+          validResults[id] = rawResults[id];
+        }
+      });
       return {
-        results: parsed && typeof parsed.results === "object" && parsed.results ? parsed.results : {},
+        results: validResults,
         flagged: Array.isArray(parsed && parsed.flagged) ? parsed.flagged.filter((id) => qById.has(id)) : [],
         soundOn: parsed && typeof parsed.soundOn === "boolean" ? parsed.soundOn : true
       };
@@ -238,18 +247,18 @@
       filters.topic = "all";
     }
 
-    const opts = ['<option value="all">Tất cả nhóm kiến thức</option>'];
+    const opts = ['<option value="all">Tất cả mục kiến thức</option>'];
     validTopics.forEach((item) => {
       const sel = filters.topic === item.topic ? " selected" : "";
-      opts.push(`<option value="${item.topic}"${sel}>Ch.${item.chapter} · ${item.topic}</option>`);
+      opts.push(`<option value="${item.topic}"${sel}>${item.topic}</option>`);
     });
     select.innerHTML = opts.join("");
   }
 
   function renderLevelChips() {
-    $("#cfg-levels").innerHTML = LEVELS.map((lv) => {
-      const selected = filters.levels.includes(lv);
-      return `<button type="button" class="chip${selected ? " selected" : ""}" data-lv="${lv}">${lv}</button>`;
+    $("#cfg-levels").innerHTML = CLOS.map((clo) => {
+      const selected = filters.levels.includes(clo.id);
+      return `<button type="button" class="chip${selected ? " selected" : ""}" data-lv="${clo.id}" title="${clo.desc}">${clo.label}</button>`;
     }).join("");
 
     $$("[data-lv]").forEach((btn) => {
@@ -257,7 +266,7 @@
         const lv = btn.dataset.lv;
         if (filters.levels.includes(lv)) {
           if (filters.levels.length === 1) {
-            showToast("Cần chọn ít nhất 1 mức độ câu hỏi.");
+            showToast("Cần chọn ít nhất 1 chuẩn đầu ra.");
             return;
           }
           filters.levels = filters.levels.filter((x) => x !== lv);
@@ -317,8 +326,8 @@
         .join(", ");
     }
 
-    $("#sum-topic").textContent = filters.topic === "all" ? "Tất cả nhóm" : filters.topic;
-    $("#sum-level").textContent = filters.levels.length === LEVELS.length ? "Tất cả mức độ" : filters.levels.join(", ");
+    $("#sum-topic").textContent = filters.topic === "all" ? "Tất cả mục" : filters.topic;
+    $("#sum-level").textContent = filters.levels.length === LEVELS.length ? "Tất cả (4 CĐR)" : filters.levels.join(", ");
     $("#sum-count").textContent = `${requested} / ${pool.length} câu`;
     $("#sum-order").textContent = filters.order === "random" ? "Ngẫu nhiên" : "Theo thứ tự";
 
@@ -371,9 +380,10 @@
     const picked = [];
     for (const row of EXAM_MATRIX.rows) {
       const specs = [
-        { level: "Nhận biết", need: row.nb },
-        { level: "Thông hiểu", need: row.th },
-        { level: "Vận dụng", need: row.vd }
+        { level: "CLO1", need: row.clo1 },
+        { level: "CLO2", need: row.clo2 },
+        { level: "CLO3", need: row.clo3 },
+        { level: "CLO5", need: row.clo5 }
       ];
       for (const spec of specs) {
         const bucket = shuffle(QUESTIONS.filter((q) => q.chapter === row.chapter && q.level === spec.level));
@@ -436,14 +446,19 @@
     $("#quiz-crumb-leaf").textContent = isExam ? "Đang làm bài" : "Làm câu hỏi";
     $("#sidebar-title").textContent = isExam ? "Tiến độ bài thi" : "Lượt ôn hiện tại";
 
-    $("#q-pill").textContent = `Câu ${session.index + 1} / ${total} · ${q.id}`;
+    $("#q-pill").textContent = isExam
+      ? `Câu ${session.index + 1} / ${total}`
+      : `Câu ${session.index + 1} / ${total} · ${q.id}`;
     const isFlagged = progress.flagged.includes(q.id);
     const flagBtn = $("#btn-flag");
     flagBtn.textContent = isFlagged ? "★ Đã đánh dấu" : "☆ Đánh dấu";
     flagBtn.classList.toggle("flagged", isFlagged);
 
+    const cloMeta = cloById.get(q.level);
     $("#q-progress").style.width = Math.round(((session.index + 1) / total) * 100) + "%";
-    $("#q-meta").textContent = `${ch.title} · ${q.topic} · ${q.level}`;
+    const metaEl = $("#q-meta");
+    metaEl.hidden = isExam;
+    metaEl.textContent = isExam ? "" : `${ch.title} · ${q.topic} · ${cloMeta ? cloMeta.label : q.level}`;
     $("#q-stem").textContent = q.question;
 
     // Render 4 options
@@ -654,10 +669,11 @@
         : `${LETTERS[it.optionOrder.indexOf(it.selectedOrigIdx)]}. ${it.q.options[it.selectedOrigIdx]}`;
       const correctDisp = `${LETTERS[it.optionOrder.indexOf(it.q.answer)]}. ${it.q.options[it.q.answer]}`;
 
+      const cloMeta = cloById.get(it.q.level);
       rows.push(`
         <article class="review-item">
           <div class="review-top">
-            <span class="review-id">Câu ${idx + 1} · ${it.q.id} · ${it.q.level}</span>
+            <span class="review-id">Câu ${idx + 1} · ${it.q.id} · ${cloMeta ? cloMeta.label : it.q.level}</span>
             <span class="status-pill ${pillCls}">${pillTxt}</span>
           </div>
           <p class="review-q">${it.q.question}</p>
@@ -679,35 +695,55 @@
 
   // ==================== EXAM MATRIX & INIT ====================
   function renderExamMatrix() {
-    const bodyRows = EXAM_MATRIX.rows.map((r) => `
-      <tr>
-        <td>${r.label}</td>
-        <td>${r.nb}</td>
-        <td>${r.th}</td>
-        <td>${r.vd}</td>
-        <td><strong>${r.total}</strong></td>
-      </tr>
-    `).join("");
+    const bodyRows = EXAM_MATRIX.rows.map((r) => {
+      const subs = (r.subtopics || []).map((st) => `<span>${st}</span>`).join("");
+      return `
+        <tr>
+          <td>
+            <div class="matrix-ch-title">${r.label}</div>
+            ${subs ? `<div class="matrix-subtopics">${subs}</div>` : ""}
+          </td>
+          <td>${r.clo1}</td>
+          <td>${r.clo2}</td>
+          <td>${r.clo3}</td>
+          <td>${r.clo5}</td>
+          <td><strong>${r.total}</strong></td>
+        </tr>
+      `;
+    }).join("");
     $("#matrix-body").innerHTML = bodyRows;
 
     const totals = EXAM_MATRIX.rows.reduce(
       (acc, r) => ({
-        nb: acc.nb + r.nb,
-        th: acc.th + r.th,
-        vd: acc.vd + r.vd,
+        clo1: acc.clo1 + r.clo1,
+        clo2: acc.clo2 + r.clo2,
+        clo3: acc.clo3 + r.clo3,
+        clo5: acc.clo5 + r.clo5,
         total: acc.total + r.total
       }),
-      { nb: 0, th: 0, vd: 0, total: 0 }
+      { clo1: 0, clo2: 0, clo3: 0, clo5: 0, total: 0 }
     );
     $("#matrix-foot").innerHTML = `
       <tr>
         <td>Tổng cộng</td>
-        <td>${totals.nb}</td>
-        <td>${totals.th}</td>
-        <td>${totals.vd}</td>
+        <td>${totals.clo1} (40%)</td>
+        <td>${totals.clo2} (30%)</td>
+        <td>${totals.clo3} (20%)</td>
+        <td>${totals.clo5} (10%)</td>
         <td>${totals.total}</td>
       </tr>
     `;
+
+    const legendEl = $("#clo-legend");
+    if (legendEl) {
+      legendEl.innerHTML = `
+        <div class="clo-legend-title">Chuẩn đầu ra đánh giá trong đề thi kết thúc học phần (GE4091):</div>
+        <ul class="clo-legend-list">
+          ${CLOS.map((c) => `<li><strong>${c.label}:</strong> ${c.desc}</li>`).join("")}
+        </ul>
+        <p class="clo-legend-note">Ghi chú: CLO4 (kỹ năng giao tiếp, làm việc độc lập và làm việc theo nhóm) được đánh giá trong quá trình học, không nằm trong ma trận đề thi trắc nghiệm cuối kỳ.</p>
+      `;
+    }
   }
 
   function bindEvents() {
